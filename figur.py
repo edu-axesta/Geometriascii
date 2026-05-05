@@ -1,3 +1,5 @@
+import math
+
 def rita_kvadrat(sida, tecken):
     for i in range(sida):
         print(tecken * sida)
@@ -17,6 +19,33 @@ def rita_cirkel(radie, tecken):
                 print(" ", end=" ")
         print()
 
+def rita_blomma(kronblad, storlek, tecken):
+    c = storlek
+
+    for y in range(2 * storlek + 1):
+        for x in range(2 * storlek + 1):
+
+            dx, dy = x - c, y - c
+            r = math.sqrt(dx*dx + dy*dy)
+            v = math.atan2(dy, dx)
+
+            # blomform med vågor (kronblad)
+            blom = math.sin(kronblad * v)
+
+            if r < storlek * (0.6 + 0.4 * blom):
+                print(tecken, end="")
+            else:
+                print(" ", end="")
+
+        print()
+
+
+def rita_diamant(hojd, tecken):
+    for i in range(hojd):
+        print(" " * (hojd - i - 1) + tecken * (2 * i + 1))
+    for i in range(hojd - 2, -1, -1):
+        print(" " * (hojd - i - 1) + tecken * (2 * i + 1))
+
 def huvudprogram():
     """
     Huvudprogrammet som styr menyn och programflödet.
@@ -26,6 +55,9 @@ def huvudprogram():
         print("1. Rita kvadrat")
         print("2. Rita triangel")
         print("3. Rita cirkel")
+        print("4. Rita blomma")
+        print("5. Rita diamant")
+        print("6. Avsluta.")
 
 
 
@@ -45,6 +77,22 @@ def huvudprogram():
             radie = int(input("Radie: "))
             tecken = input("Tecken (t.ex. *): ")
             rita_cirkel(radie, tecken)
+
+        elif val == "4":
+            kronblad = int(input("Antal kronblad: "))
+            storlek = int(input("Storlek: "))
+            tecken = input("Tecken (t.ex. *): ")
+            rita_blomma(kronblad, storlek, tecken)
+
+        elif val == "5":
+            hojd = int(input("Höjd på diamanten: "))
+            tecken = input("Tecken (t.ex. *): ")
+            rita_diamant(hojd, tecken)
+
+        elif val == "6":
+            print("Hejdå!")
+            break
+
         else:
             print("Ogiltigt val, försök igen.")
 # === EXTRA FUNKTIONER FÖR UTMANINGAR ===
@@ -65,15 +113,6 @@ def rita_omvand_triangel(hojd, tecken):
     """
     # TODO: Implementera funktionen
     # Tips: for i in range(hojd, 0, -1): print(tecken * i)
-    pass
-
-
-def rita_diamant(hojd, tecken):
-    """
-    Ritar en diamant (två trianglar som möts).
-    """
-    # TODO: Implementera funktionen
-    # Tips: Först en triangel uppåt, sedan en nedåt (utan mittenraden två gånger)
     pass
 
 
